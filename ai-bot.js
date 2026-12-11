@@ -64,6 +64,7 @@ THÔNG TIN VỀ NGUYỄN VIẾT THÀNH (PROFILE CONTEXT):
 - Các trang tính năng trên website:
   + Trang nghe nhạc trực tuyến: music.html
   + Kho lưu trữ tài liệu: storage.html
+  + Trang Tin tức công nghệ (Thava Tech): https://thava-tech.thavatech.workers.dev
   + Blog chia sẻ kiến thức: blog.html
   + Trang Học tập & Kiểm tra kiến thức (3 bộ tài liệu có sẵn gồm 341 câu: 80 CNSF + 200 Mạng/Bảo mật + 61 M365 SOP, kèm tính năng tự tải tài liệu tạo quiz AI & giải thích đúng/sai): study.html
   + Cổng quản trị: admin.html
@@ -1418,6 +1419,12 @@ Anh Thành luôn sẵn sàng trao đổi các cơ hội nghề nghiệp và hợ
         }
         if (q.includes('luu tru') || q.includes('storage') || q.includes('tai lieu')) {
             return `Khu vực kho lưu trữ tài liệu cá nhân có tại mục **Kho lưu trữ** hoặc [storage.html](storage.html). Tại đây lưu giữ các tài liệu và dự án quan trọng! 📁💾`;
+        }
+        if (q.includes('tin tuc') || q.includes('news') || q.includes('thava')) {
+            if (isEn) {
+                return `You can read the latest tech news at the **News** section: [Thava Tech News](https://thava-tech.thavatech.workers.dev) 📰✨`;
+            }
+            return `Bạn có thể cập nhật các tin tức công nghệ mới nhất tại mục **Tin tức**: [Thava Tech News](https://thava-tech.thavatech.workers.dev) 📰✨`;
         }
 
         return null;
