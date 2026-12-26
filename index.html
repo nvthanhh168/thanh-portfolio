@@ -23,6 +23,7 @@
                 if (t.fontFamily) document.documentElement.style.fontFamily = "'" + t.fontFamily + "', sans-serif";
                 if (t.primaryColor) document.documentElement.style.setProperty('--primary-color', t.primaryColor);
                 if (t.accentColor) document.documentElement.style.setProperty('--accent-color', t.accentColor);
+                if (localStorage.getItem('portfolio_color_mode') === 'light') document.documentElement.classList.add('light-mode');
             } catch(e) {}
         })();
     </script>
@@ -114,10 +115,16 @@
                     <a href="index-en.html" class="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors text-xs">
                         <img src="https://flagcdn.com/w20/us.png" alt="EN" class="w-4 h-auto rounded-sm"> EN
                     </a>
+                    <button id="themeToggleBtn" type="button" data-theme-toggle="true" class="px-2.5 py-1 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-slate-600/70 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
+                        <i class="fas fa-sun text-amber-400"></i> <span>Sáng dịu</span>
+                    </button>
                 </div>
             </div>
 
-            <div class="flex items-center gap-4 xl:hidden">
+            <div class="flex items-center gap-3 xl:hidden">
+                <button id="themeToggleBtnMobile" type="button" data-compact="true" data-theme-toggle="true" class="w-8 h-8 rounded-full bg-slate-800/90 border border-slate-600/70 flex items-center justify-center text-sm cursor-pointer">
+                    <i class="fas fa-sun text-amber-400"></i>
+                </button>
                 <div class="flex items-center space-x-2 border-r border-slate-700 pr-4">
                     <a href="index.html" class="opacity-100"><img src="https://flagcdn.com/w20/vn.png" alt="VN" class="w-5 h-auto rounded-sm border border-sky-500"></a>
                     <a href="index-en.html" class="opacity-50 hover:opacity-100"><img src="https://flagcdn.com/w20/us.png" alt="EN" class="w-5 h-auto rounded-sm"></a>
@@ -311,6 +318,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-3">
+                            <div class="project-like-slot" data-project-like="netuptime"></div>
                             <a href="netuptime-demo.html" target="_blank" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-sm transition-all duration-300 shadow-lg shadow-sky-500/25 flex items-center gap-2 group cursor-pointer hover:scale-105">
                                 <span>🚀 Trải Nghiệm Live Demo</span>
                                 <i class="fas fa-external-link-alt text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
@@ -432,6 +440,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-3">
+                            <div class="project-like-slot" data-project-like="vntt-itam"></div>
                             <a href="itam-demo.html" target="_blank" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-bold text-sm transition-all duration-300 shadow-lg shadow-blue-500/25 flex items-center gap-2 group cursor-pointer hover:scale-105">
                                 <span>🚀 Trải Nghiệm Live Demo</span>
                                 <i class="fas fa-external-link-alt text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
@@ -539,8 +548,11 @@
 
 <!-- Project 1 -->
                 <div class="glass-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
-                    <div class="w-14 h-14 bg-sky-500/20 text-sky-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
-                        <i class="fab fa-microsoft"></i>
+                    <div class="flex items-start justify-between gap-3 mb-6">
+                        <div class="w-14 h-14 bg-sky-500/20 text-sky-400 rounded-2xl flex items-center justify-center text-2xl">
+                            <i class="fab fa-microsoft"></i>
+                        </div>
+                        <div class="project-like-slot" data-project-like="m365-migration"></div>
                     </div>
                     <h3 class="text-2xl font-bold mb-4 text-white">MICROSOFT 365 MIGRATION <span class="hidden">[cite: 8]</span></h3>
                     <ul class="text-slate-400 space-y-3 list-disc list-inside">
@@ -552,8 +564,11 @@
                 
                 <!-- Project 2 -->
                 <div class="glass-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="200">
-                    <div class="w-14 h-14 bg-indigo-500/20 text-indigo-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
-                        <i class="fas fa-sitemap"></i>
+                    <div class="flex items-start justify-between gap-3 mb-6">
+                        <div class="w-14 h-14 bg-indigo-500/20 text-indigo-400 rounded-2xl flex items-center justify-center text-2xl">
+                            <i class="fas fa-sitemap"></i>
+                        </div>
+                        <div class="project-like-slot" data-project-like="ad-infrastructure"></div>
                     </div>
                     <h3 class="text-2xl font-bold mb-4 text-white">ACTIVE DIRECTORY INFRASTRUCTURE <span class="hidden">[cite: 8]</span></h3>
                     <ul class="text-slate-400 space-y-3 list-disc list-inside">
@@ -565,8 +580,11 @@
                 
                 <!-- Project 3 -->
                 <div class="glass-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="300">
-                    <div class="w-14 h-14 bg-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
-                        <i class="fas fa-project-diagram"></i>
+                    <div class="flex items-start justify-between gap-3 mb-6">
+                        <div class="w-14 h-14 bg-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center text-2xl">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="project-like-slot" data-project-like="enterprise-network"></div>
                     </div>
                     <h3 class="text-2xl font-bold mb-4 text-white">ENTERPRISE NETWORK INFRASTRUCTURE <span class="hidden">[cite: 8]</span></h3>
                     <ul class="text-slate-400 space-y-3 list-disc list-inside">
@@ -578,8 +596,11 @@
                 
                 <!-- Project 4 -->
                 <div class="glass-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="400">
-                    <div class="w-14 h-14 bg-rose-500/20 text-rose-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
-                        <i class="fas fa-shield-alt"></i>
+                    <div class="flex items-start justify-between gap-3 mb-6">
+                        <div class="w-14 h-14 bg-rose-500/20 text-rose-400 rounded-2xl flex items-center justify-center text-2xl">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="project-like-slot" data-project-like="endpoint-security"></div>
                     </div>
                     <h3 class="text-2xl font-bold mb-4 text-white">ENDPOINT SECURITY <span class="hidden">[cite: 8]</span></h3>
                     <ul class="text-slate-400 space-y-3 list-disc list-inside">
@@ -779,6 +800,9 @@
             </div>
         </div>
     </section>
+
+    <!-- Peer & Recruiter Guestbook (Admin-Moderated) -->
+    <section id="guestbookSectionMount" class="py-20 px-6 relative overflow-hidden border-t border-slate-800/60" data-aos="fade-up"></section>
 
     <!-- Contact Form -->
     <section id="contact-section" class="py-20 px-6 bg-slate-900/50">
@@ -1374,7 +1398,7 @@
     <!-- Đồng Bộ Dữ Liệu Tự Động Từ Firestore & LocalStorage -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAM4gySkHXU1jUPXlYsQ51Z7PZjcta3qXw",
@@ -1388,6 +1412,8 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
+        window.PortfolioFirebase = { db, doc, getDoc, setDoc, collection, getDocs };
+        window.dispatchEvent(new Event('portfolio:firebase-ready'));
 
         // Áp dụng Theme và Font
         function applyLiveTheme(theme) {
@@ -1461,6 +1487,8 @@
     </script>
     <!-- Interactive Infrastructure Blueprint, Upgraded Terminal (Ctrl+K) & IT Toolkit -->
     <script src="infra-suite.js"></script>
+    <!-- Shared UX Suite (Theme Switcher, Project Likes, Guestbook) -->
+    <script src="ux-suite.js"></script>
     <!-- Cute Wandering AI Bot (Powered by Google Gemini) -->
     <script src="ai-bot.js"></script>
 </body>

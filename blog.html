@@ -18,6 +18,7 @@
             try {
                 const t = JSON.parse(localStorage.getItem('portfolio_theme') || '{}');
                 if (t.fontFamily) document.documentElement.style.fontFamily = "'" + t.fontFamily + "', sans-serif";
+                if (localStorage.getItem('portfolio_color_mode') === 'light') document.documentElement.classList.add('light-mode');
             } catch(e) {}
         })();
     </script>
@@ -47,9 +48,14 @@
                     <a href="https://thava-tech.thavatech.workers.dev" target="_blank" rel="noopener noreferrer" class="text-xs text-rose-400 hover:text-white hover:bg-rose-500 font-medium px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 transition"><i class="fas fa-newspaper mr-1"></i> Tin tức</a>
                 </div>
             </div>
-            <button id="openPostModalBtn" class="bg-gradient-to-r from-sky-500 to-indigo-500 text-white px-5 py-2 rounded-full font-bold hover:opacity-90 transition flex items-center gap-2 text-sm">
-                <i class="fas fa-plus-circle"></i> Tạo bài viết
-            </button>
+            <div class="flex items-center gap-2.5 shrink-0">
+                <button id="themeToggleBtn" type="button" data-theme-toggle="true" class="px-3.5 py-2 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fas fa-sun text-amber-400"></i> <span class="hidden sm:inline">Sáng dịu</span>
+                </button>
+                <button id="openPostModalBtn" class="bg-gradient-to-r from-sky-500 to-indigo-500 text-white px-5 py-2 rounded-full font-bold hover:opacity-90 transition flex items-center gap-2 text-sm cursor-pointer">
+                    <i class="fas fa-plus-circle"></i> Tạo bài viết
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -74,7 +80,7 @@
     </section>
 
     <!-- Modal Form Tạo Bài Viết -->
-    <div id="postModal" class="modal flex items-center justify-center p-4">
+    <div id="postModal" class="modal items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-2xl p-6 shadow-2xl relative">
             <span id="closeModalBtn" class="absolute top-4 right-6 text-slate-400 hover:text-white text-2xl cursor-pointer"><i class="fas fa-times"></i></span>
             <h2 class="text-2xl font-bold text-sky-400 mb-6 border-b border-slate-800 pb-4">Tạo bài chia sẻ mới</h2>
@@ -263,7 +269,8 @@
             }
         });
     </script>
-    <!-- Cute Wandering AI Bot (Powered by Google Gemini) -->
+    <!-- Shared UX Suite (Light/Dark Switcher) & Cute Wandering AI Bot -->
+    <script src="ux-suite.js"></script>
     <script src="ai-bot.js"></script>
 </body>
 </html>

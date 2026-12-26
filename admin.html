@@ -229,6 +229,10 @@
                     <i class="fas fa-robot text-sky-400"></i> <span>Trợ lý AI Bot</span>
                     <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Mới</span>
                 </button>
+                <button class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-sm border border-transparent text-slate-400 hover:text-white transition flex items-center gap-2" data-tab="tab-guestbook">
+                    <i class="fas fa-comments text-rose-400"></i> <span>Sổ Lưu Bút</span>
+                    <span id="gbPendingBadge" class="px-2 py-0.5 rounded-full text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30">0</span>
+                </button>
             </div>
 
             <!-- ========================================== -->
@@ -711,6 +715,30 @@
                 </div>
             </div>
 
+            <!-- ============================================== -->
+            <!-- TAB 6: SỔ LƯU BÚT & DUYỆT PHẢN HỒI (GUESTBOOK) -->
+            <!-- ============================================== -->
+            <div id="tab-guestbook" class="tab-content hidden space-y-6">
+                <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                        <div>
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i class="fas fa-comments text-rose-400"></i> Kiểm Duyệt Sổ Lưu Bút & Đánh Giá Khách
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1">Toàn bộ phản hồi ẩn danh hoặc từ nhà tuyển dụng đều mặc định Chờ duyệt — chỉ hiển thị công khai trên Portfolio sau khi bạn nhấn Duyệt.</p>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-terminal">
+                            <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30">Chờ duyệt: <strong id="adminGbPendingCount">0</strong></span>
+                            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Đã duyệt: <strong id="adminGbApprovedCount">0</strong></span>
+                            <button type="button" id="refreshGuestbookBtn" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 font-semibold border border-slate-700 transition cursor-pointer">
+                                <i class="fas fa-sync-alt mr-1"></i> Làm mới
+                            </button>
+                        </div>
+                    </div>
+                    <div id="adminGuestbookList" class="space-y-3"></div>
+                </div>
+            </div>
+
         </main>
     </div>
 
@@ -861,7 +889,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         // Cấu hình Firebase Project
         const firebaseConfig = {
@@ -1330,6 +1358,9 @@
         // TẢI & ÁP DỤNG DỮ LIỆU TỪ STORAGE / FIRESTORE
         // ==========================================
         async function loadAllData() {
+            // Render Sổ Lưu Bút ngay lập tức không bị block bởi các query Firestore khác
+            loadGuestbookAdmin();
+
             // 1. Tải Theme
             try {
                 const cachedTheme = localStorage.getItem('portfolio_theme');
@@ -1936,6 +1967,163 @@
                 } catch(e) {}
                 showToast("Đã lưu cấu hình AI Bot", "API Key đã được cập nhật thành công!");
             });
+        }
+
+        // ==========================================
+        // TAB 6: GUESTBOOK MODERATION HANDLERS
+        // ==========================================
+        let adminGuestbookList = [];
+
+        function escAdmin(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function withTimeoutAdmin(promise, ms = 1400) {
+            return Promise.race([
+                promise,
+                new Promise((_, reject) => setTimeout(() => reject(new Error('Cloud timeout')), ms))
+            ]);
+        }
+
+        async function loadGuestbookAdmin() {
+            const map = new Map();
+            try {
+                const cached = JSON.parse(localStorage.getItem('portfolio_guestbook_v1') || '[]');
+                if (Array.isArray(cached)) cached.forEach(item => { if (item && item.id) map.set(item.id, item); });
+            } catch (e) {}
+
+            adminGuestbookList = Array.from(map.values()).sort((a, b) => {
+                if (Boolean(a.approved) !== Boolean(b.approved)) return a.approved ? 1 : -1;
+                return (b.ts || 0) - (a.ts || 0);
+            });
+            renderGuestbookAdmin();
+
+            try {
+                const snap = await withTimeoutAdmin(getDocs(collection(db, "guestbook")));
+                snap.forEach(d => {
+                    const data = d.data();
+                    map.set(d.id, { id: d.id, ...data });
+                });
+            } catch (e) {}
+
+            try {
+                const fbDoc = await withTimeoutAdmin(getDoc(doc(db, "portfolioData", "guestbook")));
+                if (fbDoc.exists() && Array.isArray(fbDoc.data().list)) {
+                    fbDoc.data().list.forEach(item => { if (item && item.id) map.set(item.id, item); });
+                }
+            } catch (e) {}
+
+            adminGuestbookList = Array.from(map.values()).sort((a, b) => {
+                if (Boolean(a.approved) !== Boolean(b.approved)) return a.approved ? 1 : -1;
+                return (b.ts || 0) - (a.ts || 0);
+            });
+            localStorage.setItem('portfolio_guestbook_v1', JSON.stringify(adminGuestbookList));
+            renderGuestbookAdmin();
+        }
+
+        async function persistGuestbookUpdate(targetId, mode, updatedItem = null) {
+            if (mode === 'delete') {
+                adminGuestbookList = adminGuestbookList.filter(i => i.id !== targetId);
+            } else if (updatedItem) {
+                adminGuestbookList = adminGuestbookList.map(i => i.id === targetId ? updatedItem : i);
+            }
+            localStorage.setItem('portfolio_guestbook_v1', JSON.stringify(adminGuestbookList));
+            renderGuestbookAdmin();
+
+            try {
+                if (mode === 'delete') {
+                    await withTimeoutAdmin(deleteDoc(doc(db, "guestbook", targetId)), 1200);
+                } else if (updatedItem) {
+                    await withTimeoutAdmin(setDoc(doc(db, "guestbook", targetId), updatedItem, { merge: true }), 1200);
+                }
+            } catch (e) {}
+
+            try {
+                await withTimeoutAdmin(setDoc(doc(db, "portfolioData", "guestbook"), { list: adminGuestbookList }, { merge: true }), 1200);
+            } catch (e) {}
+        }
+
+        function renderGuestbookAdmin() {
+            const container = document.getElementById('adminGuestbookList');
+            const pendBadge = document.getElementById('gbPendingBadge');
+            const pendEl = document.getElementById('adminGbPendingCount');
+            const appEl = document.getElementById('adminGbApprovedCount');
+            if (!container) return;
+
+            const pendingCount = adminGuestbookList.filter(x => !x.approved).length;
+            const approvedCount = adminGuestbookList.filter(x => x.approved === true).length;
+            if (pendBadge) pendBadge.textContent = pendingCount;
+            if (pendEl) pendEl.textContent = pendingCount;
+            if (appEl) appEl.textContent = approvedCount;
+
+            if (adminGuestbookList.length === 0) {
+                container.innerHTML = `<div class="p-8 rounded-2xl border border-dashed border-slate-700 text-center text-xs text-slate-400">Chưa có phản hồi hoặc lời nhắn nào trong Sổ Lưu Bút.</div>`;
+                return;
+            }
+
+            container.innerHTML = adminGuestbookList.map(item => `
+                <div class="p-4 sm:p-5 rounded-2xl border ${item.approved ? 'border-emerald-500/30 bg-slate-950/60' : 'border-amber-500/40 bg-amber-950/15'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <span class="px-2.5 py-0.5 rounded-full font-bold ${item.approved ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}">
+                                ${item.approved ? '✅ ĐÃ DUYỆT HIỂN THỊ' : '⏳ CHỜ DUYỆT'}
+                            </span>
+                            <span class="font-bold text-white">${escAdmin(item.name || 'Khách Ẩn Danh')}</span>
+                            <span class="text-slate-400">(${escAdmin(item.role || '')})</span>
+                            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[11px]">${escAdmin(item.badge || '')}</span>
+                            <span class="text-[11px] font-terminal text-slate-500">${escAdmin(item.createdAt || '')}</span>
+                        </div>
+                        <p class="text-sm text-slate-200 leading-relaxed">"${escAdmin(item.message)}"</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        ${!item.approved ? `
+                            <button type="button" data-gb-approve="${escAdmin(item.id)}" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition cursor-pointer flex items-center gap-1.5">
+                                <i class="fas fa-check"></i> Duyệt hiện lên Web
+                            </button>
+                        ` : `
+                            <button type="button" data-gb-hide="${escAdmin(item.id)}" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-amber-500/25 text-amber-300 font-semibold text-xs border border-amber-500/30 transition cursor-pointer flex items-center gap-1.5">
+                                <i class="fas fa-eye-slash"></i> Ẩn lại
+                            </button>
+                        `}
+                        <button type="button" data-gb-delete="${escAdmin(item.id)}" class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500 text-red-400 hover:text-white text-xs font-semibold transition cursor-pointer">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            container.querySelectorAll('[data-gb-approve]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.dataset.gbApprove;
+                    const found = adminGuestbookList.find(x => x.id === id);
+                    if (!found) return;
+                    await persistGuestbookUpdate(id, 'update', { ...found, approved: true });
+                    showToast("Đã duyệt Sổ Lưu Bút", "Lời nhắn đã được hiển thị công khai trên Portfolio!");
+                });
+            });
+
+            container.querySelectorAll('[data-gb-hide]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.dataset.gbHide;
+                    const found = adminGuestbookList.find(x => x.id === id);
+                    if (!found) return;
+                    await persistGuestbookUpdate(id, 'update', { ...found, approved: false });
+                    showToast("Đã ẩn lời nhắn", "Lời nhắn được đưa về trạng thái Chờ duyệt.");
+                });
+            });
+
+            container.querySelectorAll('[data-gb-delete]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    if (!confirm("Xóa vĩnh viễn lời nhắn này khỏi Sổ Lưu Bút?")) return;
+                    await persistGuestbookUpdate(btn.dataset.gbDelete, 'delete');
+                    showToast("Đã xóa lời nhắn", "Phản hồi đã được xóa khỏi Sổ Lưu Bút.");
+                });
+            });
+        }
+
+        const refreshGbBtn = document.getElementById('refreshGuestbookBtn');
+        if (refreshGbBtn) {
+            refreshGbBtn.addEventListener('click', () => loadGuestbookAdmin());
         }
 
         // Khởi động kiểm tra trạng thái
