@@ -1056,6 +1056,11 @@
                 return;
             }
             if (e.key === "Escape") {
+                const vcModal = document.getElementById("vcardModal");
+                if (vcModal && !vcModal.classList.contains("hidden")) {
+                    closeVcardModal();
+                    return;
+                }
                 const tkModal = document.getElementById("toolkitModal");
                 if (tkModal && !tkModal.classList.contains("hidden")) {
                     closeToolkit();
@@ -1320,16 +1325,165 @@ Host Range : ${escHtml(res.firstUsable)} - ${escHtml(res.lastUsable)} (${res.usa
         });
     }
 
+    // =========================================================================
+    // 6. DIGITAL VCARD QR & INSTANT .VCF DOWNLOAD
+    // =========================================================================
+    function buildVcardPayload(asciiOnly) {
+        let phone = "0868269060";
+        let email = "nvthanhh168@gmail.com";
+        try {
+            const hero = JSON.parse(localStorage.getItem("portfolio_hero") || "{}");
+            if (hero.phone) phone = hero.phone;
+            if (hero.email) email = hero.email;
+        } catch (e) {}
+
+        const nameLine = asciiOnly ? "FN:Nguyen Viet Thanh\nN:Nguyen;Viet Thanh;;;" : "FN:Nguyễn Viết Thành\nN:Nguyễn;Viết Thành;;;";
+        return [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            nameLine,
+            "TITLE:System & Network Engineer",
+            `TEL;TYPE=CELL,VOICE:${phone}`,
+            `EMAIL;TYPE=INTERNET:${email}`,
+            email !== "thanhnv168@gmail.com" ? "EMAIL;TYPE=INTERNET:thanhnv168@gmail.com" : "EMAIL;TYPE=INTERNET:nvthanhh168@gmail.com",
+            "ADR;TYPE=WORK:;;Ho Chi Minh City;;;Vietnam",
+            "URL:https://my-portfolio-nvthanh.vercel.app/",
+            "NOTE:15 Global Security & Network Certs | NetUptime & VNTT ITAM",
+            "END:VCARD"
+        ].join("\r\n");
+    }
+
+    function downloadVcardFile() {
+        const vcf = buildVcardPayload(false);
+        const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Nguyen_Viet_Thanh.vcf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function ensureVcardModal() {
+        if (document.getElementById("vcardModal")) return;
+        let phone = "0868269060";
+        let email = "nvthanhh168@gmail.com";
+        try {
+            const hero = JSON.parse(localStorage.getItem("portfolio_hero") || "{}");
+            if (hero.phone) phone = hero.phone;
+            if (hero.email) email = hero.email;
+        } catch (e) {}
+
+        const qrSrc = phone === "0868269060"
+            ? "vcard-qr.png"
+            : `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(buildVcardPayload(true))}`;
+
+        const html = `
+        <div id="vcardModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[106] hidden items-center justify-center p-4">
+            <div class="w-full max-w-md bg-slate-900 border border-emerald-500/35 rounded-3xl shadow-2xl overflow-hidden">
+                <div class="px-5 py-4 bg-slate-950/85 border-b border-slate-800 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-sky-500 text-white flex items-center justify-center text-lg shadow-md">
+                            <i class="fas fa-address-card"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-white">${isEn ? "Digital Business Card" : "Danh Thiếp Số vCard"}</h3>
+                            <p class="text-[11px] font-terminal text-emerald-400">Nguyễn Viết Thành · System & Network Engineer</p>
+                        </div>
+                    </div>
+                    <button id="closeVcardBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="p-6 text-center space-y-4">
+                    <div class="inline-block p-3 bg-white rounded-2xl shadow-lg border-4 border-emerald-500/20">
+                        <img id="vcardQrImg" src="${escHtml(qrSrc)}" onerror="this.src='vcard-qr.png'" alt="vCard QR Code" class="w-52 h-52 object-contain mx-auto block" />
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        ${isEn ? "Scan this QR code with your smartphone camera to save phone, email & portfolio directly to your Contacts." : "Dùng camera điện thoại quét mã QR để lưu thẳng SĐT, Email và Portfolio vào danh bạ máy bạn."}
+                    </p>
+                    <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 text-left text-xs space-y-1.5 font-terminal">
+                        <div class="flex justify-between gap-2"><span class="text-slate-400">Phone/Zalo:</span><span class="text-emerald-400 font-bold">${escHtml(phone)}</span></div>
+                        <div class="flex justify-between gap-2"><span class="text-slate-400">Email:</span><span class="text-sky-400">${escHtml(email)}</span></div>
+                        <div class="flex justify-between gap-2"><span class="text-slate-400">Certs:</span><span class="text-white">15 Global Certifications</span></div>
+                    </div>
+                    <div class="flex gap-2.5 pt-1">
+                        <button id="modalVcfDlBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 hover:opacity-95 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
+                            <i class="fas fa-download"></i> ${isEn ? "Download .VCF Contact" : "Tải File Danh Bạ (.VCF)"}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        `;
+        document.body.insertAdjacentHTML("beforeend", html);
+        const modal = document.getElementById("vcardModal");
+        document.getElementById("closeVcardBtn").addEventListener("click", closeVcardModal);
+        document.getElementById("modalVcfDlBtn").addEventListener("click", downloadVcardFile);
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeVcardModal();
+        });
+    }
+
+    function openVcardModal() {
+        ensureVcardModal();
+        const modal = document.getElementById("vcardModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+    }
+
+    function closeVcardModal() {
+        const modal = document.getElementById("vcardModal");
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+    }
+
+    function mountVcardWidget() {
+        const host = document.getElementById("vcardActionMount");
+        if (!host) return;
+        host.innerHTML = `
+            <div class="p-4 rounded-2xl glass-card border border-emerald-500/30 bg-gradient-to-r from-emerald-950/35 to-sky-950/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg shrink-0">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-white">${isEn ? "Save Contact (QR / .VCF)" : "Lưu Danh Bạ (QR / .VCF)"}</div>
+                        <div class="text-[11px] text-slate-400">${isEn ? "1-tap vCard download or mobile QR scan" : "Quét QR hoặc tải nhanh file .vcf về điện thoại"}</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="openVcardQrBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/35 text-xs font-bold transition cursor-pointer flex items-center gap-1.5">
+                        <i class="fas fa-qrcode"></i> ${isEn ? "Show QR" : "Mã QR"}
+                    </button>
+                    <button id="downloadVcardBtn" type="button" class="px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 hover:opacity-95 text-slate-950 text-xs font-bold transition cursor-pointer flex items-center gap-1.5">
+                        <i class="fas fa-address-book"></i> .VCF
+                    </button>
+                </div>
+            </div>
+        `;
+        document.getElementById("openVcardQrBtn").addEventListener("click", openVcardModal);
+        document.getElementById("downloadVcardBtn").addEventListener("click", downloadVcardFile);
+        window.openVcardModal = openVcardModal;
+        window.downloadVcardFile = downloadVcardFile;
+    }
+
     // Boot cleanly on DOM ready
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", () => {
             mountBlueprint();
             mountToolkit();
             mountTerminal();
+            mountVcardWidget();
         });
     } else {
         mountBlueprint();
         mountToolkit();
         mountTerminal();
+        mountVcardWidget();
     }
 })();

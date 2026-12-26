@@ -30,11 +30,17 @@ THÔNG TIN VỀ NGUYỄN VIẾT THÀNH (PROFILE CONTEXT):
 - Nghề nghiệp / Chức danh: System & Network Engineer (Kỹ sư Hệ thống & Hạ tầng Mạng doanh nghiệp).
 - Định hướng nghề nghiệp: Hướng tới IT Infrastructure Manager, IT Manager và Chief Information Officer (CIO).
 - Kỹ năng & Kinh nghiệm thực tế:
-  + Quản trị hệ thống Microsoft 365, Windows Server, Active Directory (AD DS), Group Policy (GPO), DNS, DHCP.
-  + Hạ tầng mạng doanh nghiệp: Routing & Switching, VLAN, VPN Site-to-Site, Remote Access, QoS, NAT.
-  + Tường lửa & Bảo mật: Sophos XGS Firewall, IPS/IDS, Endpoint Security, Central Intercept X, XDR, Email Security chống Phishing, Zero-Trust Network Access (ZTNA).
-  + Mạng không dây & SDN: TP-Link Omada SDN Controller, khảo sát sóng RF, Seamless Roaming (802.11k/v/r).
-  + Cân bằng tải & SD-WAN: Peplink Balance multi-WAN, SpeedFusion Bandwidth Bonding, WAN Smoothing, Hot Failover, InControl2 Cloud.
+  + Quá trình công tác (06/2023 - Hiện tại):
+    * Công ty CP Công nghệ & Truyền thông Việt Nam (VNTT) (04/2026 - Hiện tại) - SYSTEM & NETWORK ENGINEER: Quản trị Microsoft 365, Windows Server, Active Directory, Microsoft Entra ID, Microsoft Intune, Azure AD Connect; thiết kế & vận hành hạ tầng mạng Cisco, Aruba, Ruijie, FortiGate; quản lý Endpoint Security & triển khai hạ tầng đa chi nhánh.
+    * Công ty TNHH Sunflower Media (07/2024 - 04/2026) - IT SUPPORT & NETWORK SPECIALIST: Quản trị M365, vận hành mạng LAN/WAN, cấu hình thiết bị mạng, quản lý tài sản CNTT, hỗ trợ kỹ thuật.
+    * Công ty TNHH Srithai Việt Nam (01/2024 - 07/2024) - IT SUPPORT & NETWORK SPECIALIST: Hỗ trợ kỹ thuật End Users, quản lý Service Desk, tài khoản M365 và hạ tầng CNTT doanh nghiệp.
+    * Công ty TNHH Linfox Logistics Việt Nam (06/2023 - 12/2023) - IT SUPPORT INTERN: Hỗ trợ Go-Live hệ thống Quản lý Kho (WMS), M365 accounts/licenses, cấu hình mạng Cisco/Aruba, quản lý tài sản CNTT.
+  + Học vấn & Học viện: Kỹ sư Công nghệ Thông tin - Đại học Thủ Dầu Một (2019 - 2024, Đã tốt nghiệp); Hoàn thành 4 khóa chuyên môn tại NGN Networking Academy (2026): CCNA, Microsoft Pro Administrator, Linux System Administrator, LPIC-2 Linux Engineer Professional.
+  + Dự án tiêu biểu:
+    * NetUptime Sentinel: Hệ thống giám sát mạng & NOC 24/7 (C#/.NET, Multithreaded Raw Socket ICMP < 3 giây, SNMP v2c/v3, SVG Topology Canvas, cảnh báo Telegram/Email/Zalo, M365 Entra ID SSO).
+    * VNTT ITAM & EAM: Hệ thống quản trị 554+ tài sản CNTT & 669+ linh kiện (Python/FastAPI, Microsoft Graph API & Intune MDM đồng bộ 174 thiết bị, 100% BitLocker compliance), tối ưu bản quyền M365 tiết kiệm ~19.2M/năm ($800+/năm), bàn giao hợp đồng pháp lý & QR Scanner.
+    * Microsoft 365 Migration (di chuyển 400+ hộp thư từ MDaemon sang Exchange Online, Hybrid Identity & Intune) & Endpoint Security (Kaspersky Endpoint Security).
+  + Mạng không dây, Tường lửa & SD-WAN: Sophos XGS Firewall, FortiGate, IPS/IDS, XDR, Email Security, ZTNA, TP-Link Omada SDN (802.11k/v/r), Peplink Balance Multi-WAN & SpeedFusion Bonding.
 - Danh sách 15 Chứng chỉ Quốc tế đã đạt được:
   1. Sophos Firewall Administrator v22.0 (CT80) - Tường lửa XGS, VPN, NAT, Routing, IPS.
   2. Sophos Endpoint Administrator v6.0 (CT15) - Bảo mật điểm cuối, diệt mã độc, ransomware, XDR.
@@ -79,6 +85,10 @@ NHIỆM VỤ VÀ PHẠM VI TRẢ LỜI CỦA BẠN:
 4. Ngôn ngữ: Tự động phát hiện và trả lời theo ngôn ngữ của người dùng (Tiếng Việt hoặc Tiếng Anh).
 5. Trình bày: Dùng định dạng Markdown đẹp mắt (gạch đầu dòng, in đậm từ khóa quan trọng).
 6. NGUYÊN TẮC HOÀN THIỆN CÂU QUAN TRỌNG: LUÔN trả lời đầy đủ, trọn vẹn từng câu, kết thúc bằng dấu chấm câu rõ ràng. Tuyệt đối KHÔNG BAO GIỜ được bỏ lửng câu chữ hoặc ngừng giữa chừng.
+7. CHẾ ĐỘ ĐỐI CHIẾU JD (JD MATCH CHECKER): Khi nhà tuyển dụng dán Mô tả Công việc (JD) hoặc yêu cầu chấm điểm mức độ phù hợp:
+   - Đánh giá trung thực Tỷ lệ Phù hợp (**% Match Score**) dựa trên dữ liệu thực tế (kinh nghiệm tại VNTT, Sunflower Media, Srithai, Linfox; 2 dự án NetUptime Sentinel & VNTT ITAM; 15 chứng chỉ quốc tế; Kỹ sư ĐH Thủ Dầu Một & NGN Academy).
+   - Trình bày 1 Bảng Markdown 3 cột (| Hạng mục / Yêu cầu JD | Minh chứng từ Hồ sơ Thành | Đánh giá |).
+   - Nêu 3 lý do thuyết phục nhất nên mời phỏng vấn và thẳng thắn chỉ rõ điểm cần trau dồi thêm nếu JD có yêu cầu ngoài phạm vi hồ sơ hiện tại.
 `.trim();
 
     // 2. CÂU HỎI / LỜI CHÀO NGẪU NHIÊN CỦA BOT KHI ĐI DẠO ("LÂU LÂU NÓ HỎI")
@@ -676,6 +686,222 @@ NHIỆM VỤ VÀ PHẠM VI TRẢ LỜI CỦA BẠN:
     transform: none;
 }
 
+.ai-chip-jd {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(14, 165, 233, 0.22));
+    border-color: rgba(16, 185, 129, 0.55);
+    color: #a7f3d0;
+    font-weight: 700;
+}
+
+.ai-chip-jd:hover {
+    background: linear-gradient(135deg, #10b981, #0ea5e9);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+/* JD Match Checker Drawer inside Chat Window */
+.ai-jd-drawer {
+    display: none;
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 12px 14px;
+    gap: 8px;
+    flex-direction: column;
+    max-height: 255px;
+    overflow-y: auto;
+}
+
+.ai-jd-drawer.open {
+    display: flex;
+    animation: fadeInChip 0.2s ease;
+}
+
+@keyframes fadeInChip {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ai-jd-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ai-jd-title {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #6ee7b7;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ai-jd-close-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #cbd5e1;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-jd-close-btn:hover {
+    background: rgba(244, 63, 94, 0.28);
+    color: #fda4af;
+}
+
+.ai-jd-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.ai-jd-preset-label {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.ai-jd-preset-btn {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #bae6fd;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ai-jd-preset-btn:hover {
+    background: rgba(56, 189, 248, 0.28);
+    color: #ffffff;
+}
+
+.ai-jd-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 76px;
+    max-height: 118px;
+    resize: vertical;
+    background: rgba(2, 6, 23, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: #f8fafc;
+    font-size: 12px;
+    line-height: 1.45;
+    font-family: inherit;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.ai-jd-textarea:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+}
+
+.ai-jd-textarea::placeholder {
+    color: #64748b;
+}
+
+.ai-jd-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ai-jd-hint {
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.3;
+}
+
+.ai-jd-hint.error {
+    color: #fca5a5;
+}
+
+.ai-jd-submit-btn {
+    background: linear-gradient(135deg, #10b981, #0ea5e9);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ai-jd-submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+/* Markdown Table & Headings inside Bot Bubble */
+.ai-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: rgba(2, 6, 23, 0.52);
+}
+
+.ai-md-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.ai-md-table th {
+    background: rgba(14, 165, 233, 0.16);
+    color: #7dd3fc;
+    font-weight: 700;
+    padding: 6px 8px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+    white-space: nowrap;
+}
+
+.ai-md-table td {
+    padding: 6px 8px;
+    color: #e2e8f0;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+    vertical-align: top;
+}
+
+.ai-md-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ai-md-table tbody tr:nth-child(even) {
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.ai-md-heading {
+    margin: 8px 0 4px !important;
+    color: #7dd3fc;
+    font-size: 13px;
+    font-weight: 700;
+}
+
 /* Responsive cho màn hình điện thoại */
 @media (max-width: 480px) {
     #cute-ai-bot-root {
@@ -731,17 +957,17 @@ NHIỆM VỤ VÀ PHẠM VI TRẢ LỜI CỦA BẠN:
                         </div>
                         <div>
                             <h4 class="ai-chat-title">
-                                Thành AI Bot 
+                                ${isEnglishPage ? 'Thanh AI Bot' : 'Thành AI Bot'} 
                                 <span class="ai-chat-badge-model">Flash Realtime ⚡</span>
                             </h4>
-                            <p class="ai-chat-subtitle">Trợ lý Portfolio & Kỹ thuật thông minh</p>
+                            <p class="ai-chat-subtitle">${isEnglishPage ? 'Smart Portfolio & Recruiter AI' : 'Trợ lý Portfolio & Đối chiếu JD'}</p>
                         </div>
                     </div>
                     <div class="ai-chat-header-actions">
-                        <button class="ai-chat-action-btn" id="aiChatClearBtn" title="Làm mới hội thoại">
+                        <button class="ai-chat-action-btn" id="aiChatClearBtn" title="${isEnglishPage ? 'Reset conversation' : 'Làm mới hội thoại'}">
                             <i class="fas fa-redo-alt"></i>
                         </button>
-                        <button class="ai-chat-action-btn" id="aiChatCloseBtn" title="Đóng chat">
+                        <button class="ai-chat-action-btn" id="aiChatCloseBtn" title="${isEnglishPage ? 'Close chat' : 'Đóng chat'}">
                             <i class="fas fa-times"></i>
                         </button>
                     </div>
@@ -749,13 +975,38 @@ NHIỆM VỤ VÀ PHẠM VI TRẢ LỜI CỦA BẠN:
 
                 <!-- Suggestion Chips -->
                 <div class="ai-chat-chips" id="aiChatChips">
-                    <button class="ai-chip" data-question="VNTT ITAM là gì? Giới thiệu hệ thống Quản lý Tài sản và Bản quyền CNTT của anh Thành.">📦 Demo VNTT ITAM</button>
-                    <button class="ai-chip" data-question="NetUptime Sentinel là gì? Giới thiệu hệ thống giám sát mạng 24/7 của anh Thành.">🖥️ Demo NetUptime Sentinel</button>
-                    <button class="ai-chip" data-question="Nguyễn Viết Thành là ai? Hãy giới thiệu chi tiết.">👨‍💻 Anh Thành là ai?</button>
-                    <button class="ai-chip" data-question="Anh Thành có những chứng chỉ quốc tế nào? Hãy liệt kê chi tiết đầy đủ 15 chứng chỉ.">📜 Danh sách 15 chứng chỉ</button>
-                    <button class="ai-chip" data-question="Kỹ năng chuyên môn nổi bật của anh Thành là gì?">🛠️ Kỹ năng & Kinh nghiệm</button>
-                    <button class="ai-chip" data-question="Cho mình xin số điện thoại, email và cách liên hệ anh Thành?">📞 Liên hệ & CV</button>
-                    <button class="ai-chip" data-question="Bạn có thể giải thích mô hình OSI trong mạng máy tính không?">🌐 Hỏi kiến thức IT</button>
+                    <button class="ai-chip ai-chip-jd" id="aiJdToggleBtn" type="button">${isEnglishPage ? '🎯 JD Match Checker (% Fit)' : '🎯 Đối chiếu JD (% Phù hợp)'}</button>
+                    <button class="ai-chip" data-question="${isEnglishPage ? 'What is VNTT ITAM & EAM? Explain Nguyen Viet Thanh enterprise IT asset & license system.' : 'VNTT ITAM là gì? Giới thiệu hệ thống Quản lý Tài sản và Bản quyền CNTT của anh Thành.'}">📦 ${isEnglishPage ? 'VNTT ITAM Demo' : 'Demo VNTT ITAM'}</button>
+                    <button class="ai-chip" data-question="${isEnglishPage ? 'What is NetUptime Sentinel? Explain the 24/7 NOC monitoring platform built by Thanh.' : 'NetUptime Sentinel là gì? Giới thiệu hệ thống giám sát mạng 24/7 của anh Thành.'}">🖥️ ${isEnglishPage ? 'NetUptime Demo' : 'Demo NetUptime Sentinel'}</button>
+                    <button class="ai-chip" data-question="${isEnglishPage ? 'Who is Nguyen Viet Thanh? Summarize his career background and work history.' : 'Nguyễn Viết Thành là ai? Hãy giới thiệu chi tiết.'}">👨‍💻 ${isEnglishPage ? 'About Thanh' : 'Anh Thành là ai?'}</button>
+                    <button class="ai-chip" data-question="${isEnglishPage ? 'List all 15 international certifications held by Nguyen Viet Thanh.' : 'Anh Thành có những chứng chỉ quốc tế nào? Hãy liệt kê chi tiết đầy đủ 15 chứng chỉ.'}">📜 ${isEnglishPage ? '15 Certifications' : 'Danh sách 15 chứng chỉ'}</button>
+                    <button class="ai-chip" data-question="${isEnglishPage ? 'What are Nguyen Viet Thanh core technical skills and experience?' : 'Kỹ năng chuyên môn nổi bật của anh Thành là gì?'}">🛠️ ${isEnglishPage ? 'Skills & Experience' : 'Kỹ năng & Kinh nghiệm'}</button>
+                    <button class="ai-chip" data-question="${isEnglishPage ? 'How can I contact Nguyen Viet Thanh or download his CV?' : 'Cho mình xin số điện thoại, email và cách liên hệ anh Thành?'}">📞 ${isEnglishPage ? 'Contact & CV' : 'Liên hệ & CV'}</button>
+                    <button class="ai-chip" data-question="${isEnglishPage ? 'Can you explain the OSI 7-layer model clearly for network engineers?' : 'Bạn có thể giải thích mô hình OSI trong mạng máy tính không?'}">🌐 ${isEnglishPage ? 'Ask IT Tech' : 'Hỏi kiến thức IT'}</button>
+                </div>
+
+                <!-- Collapsible Recruiter JD Match Drawer -->
+                <div class="ai-jd-drawer" id="aiJdDrawer">
+                    <div class="ai-jd-drawer-head">
+                        <h5 class="ai-jd-title">
+                            <i class="fas fa-bullseye"></i>
+                            <span>${isEnglishPage ? 'Recruiter JD Match Checker' : 'AI Đối Chiếu JD Nhà Tuyển Dụng'}</span>
+                        </h5>
+                        <button type="button" class="ai-jd-close-btn" id="aiJdCloseBtn" title="${isEnglishPage ? 'Close JD panel' : 'Đóng khung JD'}">&times;</button>
+                    </div>
+                    <div class="ai-jd-presets">
+                        <span class="ai-jd-preset-label">${isEnglishPage ? 'Quick sample:' : 'JD mẫu nhanh:'}</span>
+                        <button type="button" class="ai-jd-preset-btn" data-jd-preset="sysadmin">System & M365 Admin</button>
+                        <button type="button" class="ai-jd-preset-btn" data-jd-preset="netsec">Network & Security</button>
+                    </div>
+                    <textarea id="aiJdTextarea" class="ai-jd-textarea" rows="4" placeholder="${isEnglishPage ? 'Paste a Job Description (JD) here to calculate % fit against Thanh\'s experience, NetUptime/ITAM projects & 15 certifications...' : 'Dán Mô tả Công việc (JD) vào đây để AI chấm % độ phù hợp và đối chiếu kinh nghiệm (VNTT, Sunflower, Srithai, Linfox), NetUptime/ITAM & 15 chứng chỉ...'}"></textarea>
+                    <div class="ai-jd-actions">
+                        <span class="ai-jd-hint" id="aiJdHint">${isEnglishPage ? 'Compares real CV, projects & 15 certs' : 'Đối chiếu thực tế CV, dự án & 15 chứng chỉ'}</span>
+                        <button type="button" id="aiJdSubmitBtn" class="ai-jd-submit-btn">
+                            <i class="fas fa-search-plus"></i>
+                            <span>${isEnglishPage ? 'Analyze % Fit' : 'Chấm % Phù hợp'}</span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Messages Stream -->
@@ -763,15 +1014,17 @@ NHIỆM VỤ VÀ PHẠM VI TRẢ LỜI CỦA BẠN:
                     <div class="ai-msg ai-msg-bot">
                         <div class="ai-msg-avatar"><i class="fas fa-robot"></i></div>
                         <div class="ai-msg-bubble">
-                            <p>Xin chào! Mình là <strong>Thành AI Assistant</strong> 🤖✨</p>
-                            <p>Mình có thể giải đáp chi tiết về kinh nghiệm, 15 chứng chỉ của anh Thành hoặc <strong>bất kỳ câu hỏi nào trong & ngoài profile</strong>. Bạn cần giúp gì không?</p>
+                            ${isEnglishPage
+                                ? '<p>Hello! I\'m <strong>Thanh AI Assistant</strong> 🤖✨</p><p>Recruiters & engineers can ask me about Thanh\'s 15 certifications, live projects, or click <strong>🎯 JD Match Checker</strong> to paste a JD and score candidate fit instantly!</p>'
+                                : '<p>Xin chào! Mình là <strong>Thành AI Assistant</strong> 🤖✨</p><p>Bạn có thể hỏi về kinh nghiệm, 15 chứng chỉ, các dự án của anh Thành, hoặc bấm <strong>🎯 Đối chiếu JD</strong> để dán mô tả công việc và chấm % độ phù hợp ngay nhé!</p>'
+                            }
                         </div>
                     </div>
                 </div>
 
                 <!-- Input Bar -->
                 <form class="ai-chat-input-bar" id="aiChatForm" onsubmit="return false;">
-                    <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Hỏi bot bất cứ điều gì..." autocomplete="off">
+                    <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="${isEnglishPage ? 'Ask anything or paste a JD...' : 'Hỏi bot bất cứ điều gì hoặc dán JD...'}" autocomplete="off">
                     <button type="submit" id="aiChatSendBtn" class="ai-chat-send-btn" title="Gửi tin nhắn">
                         <i class="fas fa-paper-plane"></i>
                     </button>
@@ -900,24 +1153,110 @@ NHIỆM VỤ VÀ PHẠM VI TRẢ LỜI CỦA BẠN:
         chatClearBtn.addEventListener('click', () => {
             if (confirm(isEnglishPage ? "Clear conversation history?" : "Làm mới toàn bộ lịch sử trò chuyện?")) {
                 chatHistory = [];
+                const jdDrawerEl = document.getElementById('aiJdDrawer');
+                if (jdDrawerEl) jdDrawerEl.classList.remove('open');
                 const messagesContainer = document.getElementById('aiChatMessages');
                 messagesContainer.innerHTML = `
                     <div class="ai-msg ai-msg-bot">
                         <div class="ai-msg-avatar"><i class="fas fa-robot"></i></div>
                         <div class="ai-msg-bubble">
-                            <p>${isEnglishPage ? "Conversation reset! How can I assist you today? 🤖✨" : "Đã làm mới hội thoại! Bạn cần mình hỗ trợ thông tin gì nè? 🤖✨"}</p>
+                            <p>${isEnglishPage ? "Conversation reset! How can I assist you or match a JD today? 🤖✨" : "Đã làm mới hội thoại! Bạn cần mình hỗ trợ thông tin hoặc đối chiếu JD tuyển dụng gì nè? 🤖✨"}</p>
                         </div>
                     </div>
                 `;
             }
         });
 
+        // Recruiter JD Match Drawer Controls
+        const jdToggleBtn = document.getElementById('aiJdToggleBtn');
+        const jdDrawer = document.getElementById('aiJdDrawer');
+        const jdCloseBtn = document.getElementById('aiJdCloseBtn');
+        const jdTextarea = document.getElementById('aiJdTextarea');
+        const jdSubmitBtn = document.getElementById('aiJdSubmitBtn');
+        const jdHint = document.getElementById('aiJdHint');
+
+        const SAMPLE_JDS = {
+            sysadmin: isEnglishPage
+                ? 'Position: System & IT Infrastructure Engineer\nRequirements:\n- Manage Microsoft 365, Exchange Online, Entra ID, Azure AD Connect, Microsoft Intune MDM & BitLocker compliance.\n- Administer Windows Server, Active Directory (AD DS), Group Policy (GPO), DNS, DHCP.\n- Oversee IT Asset Management (ITAM), M365 license optimization, Endpoint Security (Kaspersky/Sophos) & multi-branch user support.\n- Bachelor degree in IT; Linux (LPIC) & IT monitoring scripting experience is a strong plus.'
+                : 'Vị trí: System & IT Infrastructure Engineer\nYêu cầu công việc:\n- Quản trị Microsoft 365, Exchange Online, Microsoft Entra ID, Azure AD Connect và Intune MDM (BitLocker compliance).\n- Vận hành Windows Server, Active Directory (AD DS), Group Policy (GPO), DNS, DHCP.\n- Quản lý tài sản CNTT (ITAM), tối ưu bản quyền M365, bảo mật Endpoint Security (Kaspersky/Sophos) và hỗ trợ vận hành đa chi nhánh.\n- Tốt nghiệp Đại học CNTT; biết Linux (LPIC) & tự động hóa giám sát (Python/SNMP) là lợi thế.',
+            netsec: isEnglishPage
+                ? 'Position: Network & Cybersecurity Engineer\nRequirements:\n- Design and operate enterprise LAN/WAN networks using Cisco, Aruba, Ruijie switches and TP-Link Omada SDN Wi-Fi.\n- Configure and harden Next-Gen Firewalls (FortiGate, Sophos XGS), Site-to-Site VPN, IPS/IDS, Zero-Trust (ZTNA) and Multi-WAN SD-WAN failover (Peplink).\n- Deploy 24/7 NOC infrastructure monitoring (ICMP/SNMP/alerts), server protection & security compliance.\n- Relevant certifications (CCNA, Fortinet NSE, Sophos, Kaspersky, CNSF) preferred.'
+                : 'Vị trí: Network & Cybersecurity Engineer\nYêu cầu công việc:\n- Thiết kế & vận hành hạ tầng mạng doanh nghiệp Cisco, Aruba, Ruijie và Wi-Fi Omada SDN.\n- Cấu hình tường lửa Next-Gen (FortiGate, Sophos XGS), VPN Site-to-Site, IPS/IDS, Zero-Trust (ZTNA) và cân bằng tải SD-WAN đa đường truyền (Peplink).\n- Vận hành hệ thống giám sát mạng NOC 24/7 (ICMP, SNMP, cảnh báo Telegram/Email) & bảo mật Endpoint/Windows Server.\n- Ưu tiên ứng viên có chứng chỉ quốc tế (CCNA, Fortinet NSE, Sophos, Kaspersky, CNSF).'
+        };
+
+        if (jdToggleBtn && jdDrawer) {
+            jdToggleBtn.addEventListener('click', () => {
+                const isOpen = jdDrawer.classList.toggle('open');
+                if (isOpen && jdTextarea) {
+                    setTimeout(() => jdTextarea.focus(), 60);
+                }
+            });
+        }
+
+        if (jdCloseBtn && jdDrawer) {
+            jdCloseBtn.addEventListener('click', () => jdDrawer.classList.remove('open'));
+        }
+
+        if (jdDrawer) {
+            jdDrawer.querySelectorAll('.ai-jd-preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-jd-preset');
+                    if (SAMPLE_JDS[key] && jdTextarea) {
+                        jdTextarea.value = SAMPLE_JDS[key];
+                        if (jdHint) {
+                            jdHint.classList.remove('error');
+                            jdHint.textContent = isEnglishPage ? 'Sample JD loaded — click Analyze % Fit!' : 'Đã nạp JD mẫu — bấm Chấm % Phù hợp để xem kết quả!';
+                        }
+                        jdTextarea.focus();
+                    }
+                });
+            });
+        }
+
+        if (jdSubmitBtn && jdTextarea) {
+            jdSubmitBtn.addEventListener('click', () => {
+                const jdText = jdTextarea.value.trim();
+                if (jdText.length < 20) {
+                    if (jdHint) {
+                        jdHint.classList.add('error');
+                        jdHint.textContent = isEnglishPage ? 'Please paste at least 20 characters of a JD (or pick a sample).' : 'Vui lòng dán tối thiểu 20 ký tự JD (hoặc chọn 1 JD mẫu nhanh).';
+                    }
+                    jdTextarea.focus();
+                    return;
+                }
+                if (jdHint) {
+                    jdHint.classList.remove('error');
+                    jdHint.textContent = isEnglishPage ? 'Compares real CV, projects & 15 certs' : 'Đối chiếu thực tế CV, dự án & 15 chứng chỉ';
+                }
+                if (jdDrawer) jdDrawer.classList.remove('open');
+                const shortPreview = jdText.replace(/\s+/g, ' ').slice(0, 140) + (jdText.length > 140 ? '...' : '');
+                const displayLabel = isEnglishPage
+                    ? `🎯 JD Match Analysis:\n"${shortPreview}"`
+                    : `🎯 Đối chiếu JD Tuyển Dụng:\n"${shortPreview}"`;
+                sendMessage(buildJdAnalysisPrompt(jdText, isEnglishPage), {
+                    displayText: displayLabel,
+                    jdSourceText: jdText
+                });
+            });
+        }
+
         // Gửi tin nhắn từ Form
         chatForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const text = chatInput.value.trim();
             if (text) {
-                sendMessage(text);
+                if (isLikelyJd(text)) {
+                    const shortPreview = text.replace(/\s+/g, ' ').slice(0, 140) + (text.length > 140 ? '...' : '');
+                    const displayLabel = isEnglishPage
+                        ? `🎯 JD Match Analysis:\n"${shortPreview}"`
+                        : `🎯 Đối chiếu JD Tuyển Dụng:\n"${shortPreview}"`;
+                    sendMessage(buildJdAnalysisPrompt(text, isEnglishPage), {
+                        displayText: displayLabel,
+                        jdSourceText: text
+                    });
+                } else {
+                    sendMessage(text);
+                }
                 chatInput.value = '';
             }
         });
@@ -1016,15 +1355,17 @@ NHIỆM VỤ VÀ PHẠM VI TRẢ LỜI CỦA BẠN:
     }
 
     // 6. XỬ LÝ GỬI VÀ NHẬN TIN NHẮN TỪ GEMINI API (STREAMING SIÊU TỐC & KHÔNG NGẮT CÂU)
-    async function sendMessage(userText) {
+    async function sendMessage(userText, options = {}) {
         if (isProcessing) return;
 
         const messagesContainer = document.getElementById('aiChatMessages');
         const sendBtn = document.getElementById('aiChatSendBtn');
         const chatInput = document.getElementById('aiChatInput');
+        const displayUserText = options.displayText || userText;
+        const jdSourceText = options.jdSourceText || (isLikelyJd(userText) ? userText : null);
 
         // 1. Thêm tin nhắn của User vào giao diện
-        appendMessage('user', userText);
+        appendMessage('user', displayUserText);
         chatHistory.push({ role: 'user', parts: [{ text: userText }] });
 
         // 2. Tạo sẵn bong bóng trả lời của Bot với hiệu ứng typing
@@ -1074,8 +1415,10 @@ NHIỆM VỤ VÀ PHẠM VI TRẢ LỜI CỦA BẠN:
             } catch (err2) {
                 console.warn("Gemini Direct Error, falling back to smart local knowledge base:", err2);
                 
-                // Smart Local Knowledge Base Fallback: Trả lời tức thì không bao giờ để người dùng thấy lỗi chập chờn
-                const localAnswer = getSmartLocalAnswer(userText, isEnglishPage);
+                // Smart Local Knowledge Base & JD Match Fallback: Trả lời tức thì không bao giờ để người dùng thấy lỗi chập chờn
+                const localAnswer = jdSourceText
+                    ? evaluateJdLocally(jdSourceText, isEnglishPage)
+                    : getSmartLocalAnswer(userText, isEnglishPage);
                 if (localAnswer) {
                     bubbleEl.innerHTML = formatMarkdown(localAnswer);
                     chatHistory.push({ role: 'model', parts: [{ text: localAnswer }] });
@@ -1220,6 +1563,259 @@ NHIỆM VỤ VÀ PHẠM VI TRẢ LỜI CỦA BẠN:
         }
 
         throw new Error("All fallback models failed.");
+    }
+
+    // HÀM HỖ TRỢ ĐỐI CHIẾU JD (RECRUITER JD MATCH CHECKER - LOCAL ENGINE & GEMINI PROMPT BUILDER)
+    function normalizeForMatch(str) {
+        return String(str || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/đ/g, 'd');
+    }
+
+    function isLikelyJd(text) {
+        if (!text) return false;
+        const clean = normalizeForMatch(text);
+        if (clean.length < 95) return false;
+        const jdHints = [
+            'job description', 'mo ta cong viec', 'yeu cau cong viec', 'yeu cau ung vien',
+            'requirements', 'responsibilities', 'qualifications', 'vi tri:', 'position:',
+            'quyen loi', 'kinh nghiem', 'experience:', 'must have', 'nice to have', 'doi chieu jd'
+        ];
+        let hits = 0;
+        for (const h of jdHints) {
+            if (clean.includes(h)) hits++;
+        }
+        const hasLineBreaks = (text.match(/\n/g) || []).length >= 2;
+        return hits >= 2 || (hits >= 1 && (clean.length >= 160 || hasLineBreaks));
+    }
+
+    function buildJdAnalysisPrompt(jdText, isEn) {
+        if (isEn) {
+            return `Please act as an objective Technical Recruiter / Hiring Manager evaluating Nguyen Viet Thanh against this Job Description (JD):
+
+"""
+${jdText}
+"""
+
+Output format (English):
+1. Overall match line: **🎯 JD Match Score: XX% — [Verdict]**
+2. A crisp 3-column Markdown comparison table (\`| JD Requirement | Evidence from Thanh's Profile | Rating |\`) mapping real experience (VNTT, Sunflower Media, Srithai, Linfox), 2 flagship projects (NetUptime Sentinel & VNTT ITAM), 15 certifications, TDMU IT Engineering degree & NGN Academy.
+3. Top 3 interview strengths and any honest gaps/growth areas if requirements are outside the CV. Finish completely with no truncated sentences.`;
+        }
+        return `Hãy đóng vai Nhà Tuyển Dụng / Hiring Manager khách quan để đối chiếu hồ sơ Kỹ sư Nguyễn Viết Thành với Mô tả Công việc (JD) sau đây:
+
+"""
+${jdText}
+"""
+
+Yêu cầu trình bày (Tiếng Việt):
+1. Dòng kết luận nổi bật: **🎯 Mức độ phù hợp JD: XX% — [Đề xuất tuyển dụng]**
+2. 01 Bảng Markdown 3 cột (\`| Hạng mục / Yêu cầu JD | Minh chứng từ Hồ sơ Thành | Đánh giá |\`) đối chiếu chính xác kinh nghiệm (VNTT, Sunflower Media, Srithai, Linfox), 2 dự án NetUptime Sentinel & VNTT ITAM, 15 chứng chỉ quốc tế, ĐH Thủ Dầu Một & NGN Academy.
+3. Nêu **3 Điểm mạnh thuyết phục nhất cho buổi phỏng vấn** và thẳng thắn ghi chú điểm cần tìm hiểu thêm nếu JD có yêu cầu ngoài phạm vi hồ sơ hiện tại. Trả lời trọn vẹn câu chữ.`;
+    }
+
+    function evaluateJdLocally(jdText, isEn) {
+        const q = normalizeForMatch(jdText);
+
+        const competencyRubric = [
+            {
+                id: 'm365',
+                regex: /microsoft 365|m365|office 365|exchange|entra id|entra|azure ad|intune|mdm|bitlocker|hybrid|graph api/,
+                reqVn: 'Microsoft 365, Entra ID & Intune MDM',
+                reqEn: 'Microsoft 365, Entra ID & Intune MDM',
+                evVn: 'VNTT, Sunflower, Srithai, Linfox; Di chuyển 400+ mailbox MDaemon → Exchange Online; VNTT ITAM đồng bộ 174 thiết bị Intune (100% BitLocker)',
+                evEn: 'VNTT, Sunflower, Srithai, Linfox; 400+ mailbox migration to Exchange Online; VNTT ITAM synced 174 Intune devices (100% BitLocker)',
+                ratingVn: '✅ Đáp ứng rất mạnh',
+                ratingEn: '✅ Strong Match',
+                weight: 15
+            },
+            {
+                id: 'windows',
+                regex: /windows server|active directory|\bad ds\b|\bad\b|\bgpo\b|group policy|\bdns\b|\bdhcp\b|file server|domain controller/,
+                reqVn: 'Windows Server, Active Directory & GPO',
+                reqEn: 'Windows Server, Active Directory & GPO',
+                evVn: 'Vận hành hệ thống tại VNTT (04/2026–Hiện tại); Chứng nhận NGN Microsoft Pro Administrator (AD DS, GPO, DNS, DHCP)',
+                evEn: 'Enterprise SysAdmin at VNTT (04/2026–Present); NGN Microsoft Pro Administrator (AD DS, GPO, DNS, DHCP)',
+                ratingVn: '✅ Đáp ứng rất mạnh',
+                ratingEn: '✅ Strong Match',
+                weight: 12
+            },
+            {
+                id: 'netinfra',
+                regex: /cisco|aruba|ruijie|omada|switch|routing|vlan|stp|\bospf\b|\bbgp\b|lan\/wan|ha tang mang|mang doanh nghiep|wifi|wireless|802\.11|ccna|network/,
+                reqVn: 'Hạ tầng mạng LAN/WAN, Switching & Wi-Fi',
+                reqEn: 'Enterprise LAN/WAN, Switching & Wi-Fi',
+                evVn: 'Triển khai Cisco, Aruba, Ruijie tại VNTT & Linfox; 2x Omada OCNA (R&S, Wireless) + Sophos Wireless CT90 + NGN CCNA',
+                evEn: 'Operates Cisco, Aruba, Ruijie at VNTT & Linfox; 2x Omada OCNA (R&S, Wireless) + Sophos Wireless CT90 + NGN CCNA',
+                ratingVn: '✅ Đáp ứng rất mạnh',
+                ratingEn: '✅ Strong Match',
+                weight: 15
+            },
+            {
+                id: 'firewall',
+                regex: /firewall|tuong lua|fortinet|fortigate|nse|sophos|xgs|vpn|site-to-site|ips|ids|ztna|zero[- ]trust|cnsf|red team|hackviser|cyber ?security|an ninh mang|bao mat mang/,
+                reqVn: 'Tường lửa Next-Gen & Bảo mật Mạng',
+                reqEn: 'Next-Gen Firewalls & Network Security',
+                evVn: 'Vận hành FortiGate tại VNTT; Fortinet NSE 3 + 5 chứng chỉ Sophos (Firewall CT80, Email CT45, ZTNA CT55) + CNSF + Hackviser CORE',
+                evEn: 'Operates FortiGate at VNTT; Fortinet NSE 3 + 5 Sophos certs (Firewall CT80, Email CT45, ZTNA CT55) + CNSF + Hackviser CORE',
+                ratingVn: '✅ Vượt mong đợi',
+                ratingEn: '✅ Exceeds Requirements',
+                weight: 15
+            },
+            {
+                id: 'endpoint',
+                regex: /endpoint|kaspersky|intercept x|xdr|edr|antivirus|ransomware|phishing|compliance|server security/,
+                reqVn: 'Bảo mật Điểm cuối & Máy chủ',
+                reqEn: 'Endpoint & Server Security',
+                evVn: 'Triển khai Kaspersky Endpoint tại doanh nghiệp; Kaspersky KES (002.12.1), KSWS Server (005.11) & Sophos Endpoint CT15',
+                evEn: 'Deployed corporate Kaspersky Endpoint policies; Kaspersky KES (002.12.1), KSWS Server (005.11) & Sophos Endpoint CT15',
+                ratingVn: '✅ Đáp ứng rất mạnh',
+                ratingEn: '✅ Strong Match',
+                weight: 10
+            },
+            {
+                id: 'sdwan',
+                regex: /sd-wan|sdwan|peplink|multi[- ]wan|can bang tai|load balanc|failover|speedfusion|bonding/,
+                reqVn: 'Cân bằng tải Multi-WAN & SD-WAN',
+                reqEn: 'Multi-WAN Load Balancing & SD-WAN',
+                evVn: 'Sở hữu trọn bộ 3 chứng chỉ Peplink (Engineer PCE, Associate PCA, Specialist PCSS) cho SpeedFusion & Hot Failover',
+                evEn: 'Holds all 3 Peplink certifications (Engineer PCE, Associate PCA, Specialist PCSS) for SpeedFusion & Hot Failover',
+                ratingVn: '✅ Chuyên sâu',
+                ratingEn: '✅ Specialist Level',
+                weight: 8
+            },
+            {
+                id: 'monitoring',
+                regex: /monitor|giam sat|\bnoc\b|snmp|icmp|ping|uptime|alert|telegram|zabbix|grafana|prtg|automation|c#|dotnet|\.net|python|fastapi|tu dong hoa/,
+                reqVn: 'Giám sát 24/7, NOC & Tự động hóa',
+                reqEn: '24/7 NOC Monitoring & Automation',
+                evVn: 'Tác giả NetUptime Sentinel (C#/.NET, Raw ICMP < 3s, SNMP v2c/v3, SVG Topology & Telegram/Email/Zalo) & VNTT ITAM (Python/FastAPI)',
+                evEn: 'Built NetUptime Sentinel (C#/.NET, Raw ICMP < 3s, SNMP v2c/v3, SVG Topology & Telegram/Email/Zalo alerts) + Python/FastAPI',
+                ratingVn: '✅ Chứng minh bằng Demo Live',
+                ratingEn: '✅ Proven via Live Demo',
+                weight: 10
+            },
+            {
+                id: 'itam',
+                regex: /itam|tai san|asset|ban quyen|license|inventory|kiem ke|qr code|procurement|handover|ban giao/,
+                reqVn: 'Quản trị Tài sản (ITAM) & Bản quyền',
+                reqEn: 'IT Asset Management & License Governance',
+                evVn: 'Tác giả VNTT ITAM & EAM (Python/FastAPI): quản lý 554+ tài sản, 669+ linh kiện, tối ưu M365 tiết kiệm 19.2M/năm, QR Scanner & hợp đồng',
+                evEn: 'Built VNTT ITAM & EAM (Python/FastAPI): 554+ assets, 669+ components, saves $800+/yr M365 licenses, QR audit & legal handover',
+                ratingVn: '✅ Chứng minh bằng Demo Live',
+                ratingEn: '✅ Proven via Live Demo',
+                weight: 8
+            },
+            {
+                id: 'ops',
+                regex: /helpdesk|service desk|it support|end[- ]user|ho tro|troubleshoot|su co|chi nhanh|multi-branch|wms|go-live/,
+                reqVn: 'Vận hành Helpdesk, Đa chi nhánh & WMS',
+                reqEn: 'Service Desk, Multi-Branch & WMS Ops',
+                evVn: 'Thực chiến liên tục 06/2023–Hiện tại qua 4 doanh nghiệp: Linfox (WMS Go-Live), Srithai, Sunflower Media & VNTT',
+                evEn: 'Continuous enterprise track record (06/2023–Present): Linfox (WMS Go-Live), Srithai, Sunflower Media & VNTT',
+                ratingVn: '✅ Thực chiến vững vàng',
+                ratingEn: '✅ Proven Track Record',
+                weight: 8
+            },
+            {
+                id: 'linux',
+                regex: /linux|ubuntu|centos|rhel|debian|lpic|apache|nginx|samba|ssh|bash|shell/,
+                reqVn: 'Quản trị Máy chủ Linux & Dịch vụ Mạng',
+                reqEn: 'Linux Server & Network Services',
+                evVn: 'Hoàn thành NGN Linux System Admin & LPIC-2 Linux Engineer Professional (Apache/Nginx, Samba, DNS, Mail, Script)',
+                evEn: 'Completed NGN Linux System Admin & LPIC-2 Linux Engineer Professional (Apache/Nginx, Samba, DNS, Mail, Scripting)',
+                ratingVn: '✅ Đáp ứng tốt',
+                ratingEn: '✅ Good Match',
+                weight: 7
+            },
+            {
+                id: 'degree',
+                regex: /dai hoc|cu nhan|ky su|bachelor|engineer|degree|bang cap|chung chi|certif|tieng anh|english/,
+                reqVn: 'Bằng cấp Đại học & Chứng chỉ Quốc tế',
+                reqEn: 'IT Degree & International Certifications',
+                evVn: 'Kỹ sư CNTT ĐH Thủ Dầu Một (2019–2024) + 15 chứng chỉ quốc tế xác thực + Tiếng Anh giao tiếp/kỹ thuật',
+                evEn: 'IT Engineering Degree (TDMU, 2019–2024) + 15 verified international certificates + Technical English',
+                ratingVn: '✅ Đạt chuẩn vượt trội',
+                ratingEn: '✅ Strongly Verified',
+                weight: 6
+            }
+        ];
+
+        const gapRubric = [
+            { regex: /kubernetes|\bk8s\b|helm|openshift/, labelVn: 'Kubernetes / Container Orchestration', labelEn: 'Kubernetes / Container Orchestration', weight: 10 },
+            { regex: /terraform|ansible|pulumi|infrastructure as code|\biac\b/, labelVn: 'Terraform / Ansible (IaC)', labelEn: 'Terraform / Ansible (IaC)', weight: 8 },
+            { regex: /\bsap\b|\berp\b|oracle dba|salesforce/, labelVn: 'Quản trị ERP / SAP / Oracle chuyên sâu', labelEn: 'Specialized SAP / ERP / Oracle DBA', weight: 9 },
+            { regex: /iso 27001|soc 2|pci[- ]dss|pentest/, labelVn: 'Kiểm toán ISO 27001 / Pentest chuyên sâu', labelEn: 'ISO 27001 Audit / Offensive Pentesting', weight: 7 },
+            { regex: /\bccnp\b|\bccie\b/, labelVn: 'Chứng chỉ Cisco CCNP / CCIE', labelEn: 'Cisco CCNP / CCIE Level Cert', weight: 7 }
+        ];
+
+        const matched = competencyRubric.filter(item => item.regex.test(q));
+        const gaps = gapRubric.filter(item => item.regex.test(q));
+
+        const matchedWeight = matched.reduce((acc, item) => acc + item.weight, 0);
+        const gapWeight = gaps.reduce((acc, item) => acc + item.weight, 0);
+
+        let score;
+        if (matched.length === 0 && gaps.length === 0) {
+            score = 52;
+        } else {
+            const rawRatio = (matchedWeight + 18) / (matchedWeight + gapWeight + 22);
+            score = Math.round(rawRatio * 96);
+            if (matched.length >= 4 && gapWeight === 0) {
+                score = Math.max(score, 89);
+            }
+            score = Math.max(38, Math.min(95, score));
+        }
+
+        const displayRows = matched.length > 0 ? matched : competencyRubric.slice(0, 4);
+        const verdictVn = score >= 85
+            ? 'Rất phù hợp (Khuyến nghị mời phỏng vấn)'
+            : (score >= 70 ? 'Phù hợp tốt (Tiềm năng cao)' : 'Phù hợp một phần (Cần trao đổi thêm)');
+        const verdictEn = score >= 85
+            ? 'Strong Fit (Recommended for Interview)'
+            : (score >= 70 ? 'Good Fit (High Potential)' : 'Partial Fit (Discuss Scope)');
+
+        const tableRows = displayRows.map(item =>
+            isEn
+                ? `| ${item.reqEn} | ${item.evEn} | ${item.ratingEn} |`
+                : `| ${item.reqVn} | ${item.evVn} | ${item.ratingVn} |`
+        );
+
+        gaps.forEach(g => {
+            tableRows.push(
+                isEn
+                    ? `| ${g.labelEn} | Not listed as primary production track in current CV (fast learner with Linux/Security base) | ⚠️ Discuss / Upskill |`
+                    : `| ${g.labelVn} | Chưa liệt kê dự án chuyên sâu trong CV hiện tại (có nền tảng Hệ thống/Linux để tiếp cận nhanh) | ⚠️ Trao đổi thêm |`
+            );
+        });
+
+        const tableHeader = isEn
+            ? `| JD Requirement | Evidence from Thanh's Profile | Rating |\n| --- | --- | --- |`
+            : `| Hạng mục / Yêu cầu JD | Minh chứng từ Hồ sơ Thành | Đánh giá |\n| --- | --- | --- |`;
+
+        if (isEn) {
+            return `🎯 **JD Match Score: ${score}% — ${verdictEn}**
+
+${tableHeader}
+${tableRows.join('\n')}
+
+**Top 3 Reasons to Shortlist Thanh:**
+- **Real Enterprise Continuity:** Progressed from Linfox Logistics (WMS Go-Live), Srithai & Sunflower Media to System & Network Engineer at **VNTT** (M365, Entra ID, Intune, AD DS, Cisco/Aruba/Ruijie, FortiGate).
+- **Measurable Business Impact:** Built [NetUptime Sentinel](netuptime-demo.html) (< 3s POP outage detection) and [VNTT ITAM & EAM](itam-demo.html) (554+ assets, 100% BitLocker compliance, $800+/yr M365 savings).
+- **Verified Credentials:** Bachelor of IT Engineering (TDMU) + **15 international certifications** (Fortinet NSE 3, 5x Sophos, 3x Peplink, 2x Omada OCNA, 2x Kaspersky, CNSF, Hackviser CORE) & NGN Academy (CCNA, Microsoft Pro, Linux/LPIC-2).`;
+        }
+
+        return `🎯 **Mức độ phù hợp JD: ${score}% — ${verdictVn}**
+
+${tableHeader}
+${tableRows.join('\n')}
+
+**3 Lý Do Thuyết Phục Nên Mời Phỏng Vấn Anh Thành:**
+- **Kinh nghiệm thực chiến liền mạch:** Từ Linfox Logistics (WMS Go-Live), Srithai, Sunflower Media đến **System & Network Engineer tại VNTT** (M365, Entra ID, Intune, AD DS, Cisco/Aruba/Ruijie, FortiGate).
+- **Tạo giá trị đo lường được:** Trực tiếp xây dựng [NetUptime Sentinel](netuptime-demo.html) (cảnh báo rớt mạng POP < 3 giây) và [VNTT ITAM & EAM](itam-demo.html) (quản lý 554+ tài sản, 100% BitLocker, tiết kiệm ~19.2M/năm bản quyền M365).
+- **Nền tảng kiểm chứng cao:** Kỹ sư CNTT ĐH Thủ Dầu Một + **15 chứng chỉ quốc tế có link xác thực** (Fortinet NSE 3, 5 Sophos, 3 Peplink, 2 Omada OCNA, 2 Kaspersky, CNSF, Hackviser CORE) & NGN Academy (CCNA, Microsoft Pro, LPIC-2).`;
     }
 
     // HÀM 3: SMART LOCAL KNOWLEDGE BASE (TRẢ LỜI DỰ PHÒNG TỨC THÌ KHI MẠNG HOẶC QUOTA GOOGLE BỊ NGHẼN)
@@ -1455,43 +2051,86 @@ Anh Thành luôn sẵn sàng trao đổi các cơ hội nghề nghiệp và hợ
     }
 
     // Helper format Markdown an toàn và đẹp mắt
+    function formatInlineMarkdown(text) {
+        let out = text;
+        // Bold: **text**
+        out = out.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        // Italic: *text*
+        out = out.replace(/\*(.*?)\*/g, '<em>$1</em>');
+        // Inline code: `text`
+        out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+        // Links: [text](url)
+        out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        return out;
+    }
+
+    function splitTableCells(line) {
+        let trimmed = line.trim();
+        if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
+        if (trimmed.endsWith('|')) trimmed = trimmed.slice(0, -1);
+        return trimmed.split('|').map(cell => cell.trim());
+    }
+
+    function isTableSeparatorLine(line) {
+        const t = (line || '').trim();
+        return /^\|?(\s*:?-{2,}:?\s*\|)+\s*:?-{2,}:?\s*\|?$/.test(t) || /^\|(\s*:?-{2,}:?\s*\|)+\s*$/.test(t);
+    }
+
     function formatMarkdown(text) {
         if (!text) return '';
-        let escaped = escapeHtml(text);
-
-        // Bold: **text**
-        escaped = escaped.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-        // Italic: *text*
-        escaped = escaped.replace(/\*(.*?)\*/g, '<em>$1</em>');
-        // Inline code: `text`
-        escaped = escaped.replace(/`([^`]+)`/g, '<code>$1</code>');
-        // Links: [text](url)
-        escaped = escaped.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-
-        // Danh sách gạch đầu dòng: - item hoặc * item
+        const escaped = escapeHtml(text);
         const lines = escaped.split('\n');
+
         let inList = false;
         let htmlLines = [];
 
-        for (let line of lines) {
-            const trimmed = line.trim();
+        const closeList = () => {
+            if (inList) {
+                htmlLines.push('</ul>');
+                inList = false;
+            }
+        };
+
+        for (let i = 0; i < lines.length; i++) {
+            const trimmed = lines[i].trim();
+
+            // Detect Markdown pipe table block (Header + Separator + Rows)
+            if (trimmed.includes('|') && i + 1 < lines.length && isTableSeparatorLine(lines[i + 1])) {
+                closeList();
+                const headers = splitTableCells(trimmed).map(c => `<th>${formatInlineMarkdown(c)}</th>`).join('');
+                i += 2;
+                const bodyRows = [];
+                while (i < lines.length) {
+                    const rowTrim = lines[i].trim();
+                    if (!rowTrim || !rowTrim.includes('|')) {
+                        i -= 1;
+                        break;
+                    }
+                    const cells = splitTableCells(rowTrim).map(c => `<td>${formatInlineMarkdown(c)}</td>`).join('');
+                    bodyRows.push(`<tr>${cells}</tr>`);
+                    i++;
+                }
+                htmlLines.push(`<div class="ai-table-wrap"><table class="ai-md-table"><thead><tr>${headers}</tr></thead><tbody>${bodyRows.join('')}</tbody></table></div>`);
+                continue;
+            }
+
             if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
                 if (!inList) {
                     htmlLines.push('<ul>');
                     inList = true;
                 }
-                htmlLines.push(`<li>${trimmed.substring(2)}</li>`);
+                htmlLines.push(`<li>${formatInlineMarkdown(trimmed.substring(2))}</li>`);
             } else {
-                if (inList) {
-                    htmlLines.push('</ul>');
-                    inList = false;
-                }
-                if (trimmed) {
-                    htmlLines.push(`<p>${trimmed}</p>`);
+                closeList();
+                if (/^#{1,4}\s+/.test(trimmed)) {
+                    const headingText = trimmed.replace(/^#{1,4}\s+/, '');
+                    htmlLines.push(`<p class="ai-md-heading">${formatInlineMarkdown(headingText)}</p>`);
+                } else if (trimmed) {
+                    htmlLines.push(`<p>${formatInlineMarkdown(trimmed)}</p>`);
                 }
             }
         }
-        if (inList) htmlLines.push('</ul>');
+        closeList();
 
         return htmlLines.join('');
     }
@@ -1506,14 +2145,25 @@ Anh Thành luôn sẵn sàng trao đổi các cơ hội nghề nghiệp và hợ
     }
 
     // 7. KHỞI CHẠY KHI TRANG SẴN SÀNG
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            initBotDOM();
-            bindBotEvents();
-        });
-    } else {
+    const bootAiBot = () => {
         initBotDOM();
         bindBotEvents();
+        window.openAiJdMatcher = function () {
+            openChatWindow();
+            const jdDrawer = document.getElementById('aiJdDrawer');
+            const jdTextarea = document.getElementById('aiJdTextarea');
+            if (jdDrawer) jdDrawer.classList.add('open');
+            if (jdTextarea) setTimeout(() => jdTextarea.focus(), 80);
+        };
+        window.evaluateJdLocallyForTest = function (jdText, enFlag) {
+            return evaluateJdLocally(jdText, enFlag !== undefined ? enFlag : isEnglishPage);
+        };
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootAiBot);
+    } else {
+        bootAiBot();
     }
 
 })();
