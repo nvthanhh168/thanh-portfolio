@@ -37,6 +37,29 @@
         .toast { transform: translateX(130%); transition: transform 0.3s ease; }
         .toast.show { transform: translateX(0); }
         .dropzone-active { border-color: #f59e0b !important; background: rgba(245, 158, 11, 0.08) !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        /* Mobile 3D Flip Flashcard Styles (no backdrop-filter on faces so backface-visibility stays crisp) */
+        .fc-scene { perspective: 1200px; }
+        .fc-card {
+            display: grid;
+            width: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+        .fc-card.is-flipped { transform: rotateY(180deg); }
+        .fc-face {
+            grid-area: 1 / 1;
+            width: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background-color: #0f172a;
+        }
+        .fc-face-front { transform: rotateY(0deg); z-index: 2; }
+        .fc-face-back { transform: rotateY(180deg); z-index: 1; pointer-events: none; }
+        .fc-card.is-flipped .fc-face-front { pointer-events: none; }
+        .fc-card.is-flipped .fc-face-back { z-index: 3; pointer-events: auto; }
     </style>
 </head>
 <body class="antialiased selection:bg-amber-500 selection:text-white min-h-screen flex flex-col justify-between">
@@ -131,17 +154,29 @@
                 </div>
             </div>
 
+            <!-- Daily Streak & Spaced Repetition Smart Review Banner -->
+            <div id="smartReviewBanner" class="mb-6"></div>
+
             <!-- View Tabs Switcher (Hidden when actively inside quiz/summary) -->
             <div id="mainTabBar" class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-800/80">
                 <div class="flex flex-wrap items-center gap-2">
                     <button id="tabBtnLibrary" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20 flex items-center gap-2 cursor-pointer transition">
-                        <i class="fas fa-book-reader"></i> Thư Viện Tài Liệu & Bộ Đề
+                        <i class="fas fa-book-reader"></i> Thư Viện & Bộ Đề
+                    </button>
+                    <button id="tabBtnExam" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-300 hover:text-white flex items-center gap-2 cursor-pointer transition">
+                        <i class="fas fa-stopwatch text-sky-400"></i> Thi Thử Tính Giờ
+                    </button>
+                    <button id="tabBtnInterview" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-300 hover:text-white flex items-center gap-2 cursor-pointer transition">
+                        <i class="fas fa-microphone-alt text-violet-400"></i> Phỏng Vấn 1-1 AI
+                    </button>
+                    <button id="tabBtnFlashcards" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-300 hover:text-white flex items-center gap-2 cursor-pointer transition">
+                        <i class="fas fa-clone text-emerald-400"></i> Flashcard 3D
                     </button>
                     <button id="tabBtnAdd" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-300 hover:text-white flex items-center gap-2 cursor-pointer transition">
-                        <i class="fas fa-file-medical"></i> Thêm Tài Liệu & Tạo Quiz
+                        <i class="fas fa-file-medical"></i> Thêm Tài Liệu
                     </button>
                     <button id="tabBtnReader" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-300 hover:text-white flex items-center gap-2 cursor-pointer transition">
-                        <i class="fas fa-glasses"></i> Đọc Nhanh Tài Liệu Có Sẵn
+                        <i class="fas fa-glasses"></i> Đọc Tài Liệu
                     </button>
                 </div>
                 <div id="cloudSyncBadge" class="text-[11px] font-terminal text-slate-400 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
@@ -465,6 +500,21 @@
                 </div>
             </section>
 
+            <!-- ========================================================= -->
+            <!-- VIEW 6: TIMED MOCK EXAM MODE (20 / 40 / 60 + FLAG)        -->
+            <!-- ========================================================= -->
+            <section id="viewExam" class="hidden space-y-6"></section>
+
+            <!-- ========================================================= -->
+            <!-- VIEW 7: AI 1-ON-1 MOCK INTERVIEW LAB                      -->
+            <!-- ========================================================= -->
+            <section id="viewInterview" class="hidden max-w-4xl mx-auto space-y-6"></section>
+
+            <!-- ========================================================= -->
+            <!-- VIEW 8: MOBILE-FIRST 3D FLIP FLASHCARDS                   -->
+            <!-- ========================================================= -->
+            <section id="viewFlashcards" class="hidden max-w-3xl mx-auto space-y-6"></section>
+
         </div>
     </main>
 
@@ -492,8 +542,9 @@
         <p class="text-slate-500 text-sm font-medium">© 2026 Nguyễn Viết Thành · Interactive Study & Self-Assessment Hub.</p>
     </footer>
 
-    <!-- Load Built-in CNSF 80-Question Bank -->
+    <!-- Load Built-in Question Banks & Interactive Study Engines -->
     <script src="study-data.js"></script>
+    <script src="study-features.js"></script>
     <script src="ai-bot.js"></script>
 
     <!-- Main Application & Cloud Sync Logic -->
@@ -538,7 +589,10 @@
         let progressState = {
             masteredIds: [],   // e.g., ["cnsf-q1", ...]
             wrongIds: [],      // e.g., ["cnsf-q5", ...]
-            deckStats: {}      // { [deckId]: { attempts: 0, bestPct: 0, lastTestedAt: "..." } }
+            deckStats: {},     // { [deckId]: { attempts: 0, bestPct: 0, lastTestedAt: "...", lastTestedTs: 0 } }
+            srMap: {},         // { [qId]: { wrongCount, correctStreak, lastReviewedAt, nextDueAt } }
+            sectionReviewedAt: {},
+            streak: { current: 0, best: 0, lastStudyDate: "", todayCount: 0, activeDates: [] }
         };
 
         // Active Quiz State
@@ -600,7 +654,10 @@
                     progressState = {
                         masteredIds: Array.isArray(p.masteredIds) ? p.masteredIds : [],
                         wrongIds: Array.isArray(p.wrongIds) ? p.wrongIds : [],
-                        deckStats: p.deckStats || {}
+                        deckStats: p.deckStats || {},
+                        srMap: p.srMap || {},
+                        sectionReviewedAt: p.sectionReviewedAt || {},
+                        streak: p.streak || { current: 0, best: 0, lastStudyDate: "", todayCount: 0, activeDates: [] }
                     };
                 }
             } catch (e) {}
@@ -655,6 +712,14 @@
                     progressState.masteredIds = Array.from(mSet);
                     progressState.wrongIds = Array.from(wSet);
                     progressState.deckStats = { ...(cp.deckStats || {}), ...(progressState.deckStats || {}) };
+                    progressState.srMap = { ...(cp.srMap || {}), ...(progressState.srMap || {}) };
+                    progressState.sectionReviewedAt = { ...(cp.sectionReviewedAt || {}), ...(progressState.sectionReviewedAt || {}) };
+                    if (cp.streak && (!progressState.streak?.lastStudyDate || (cp.streak.lastStudyDate || "") > progressState.streak.lastStudyDate)) {
+                        progressState.streak = {
+                            ...cp.streak,
+                            best: Math.max(cp.streak.best || 0, progressState.streak?.best || 0)
+                        };
+                    }
                     localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(progressState));
                 }
 
@@ -669,26 +734,37 @@
             }
             updateAllStats();
             renderLibrary();
+            window.StudyFeatures?.refreshBanner?.();
+        }
+
+        function setChromeHidden(hidden) {
+            document.getElementById("heroHeader").classList.toggle("hidden", hidden);
+            document.getElementById("statsBar").classList.toggle("hidden", hidden);
+            const srBanner = document.getElementById("smartReviewBanner");
+            if (srBanner) srBanner.classList.toggle("hidden", hidden);
+            document.getElementById("mainTabBar").classList.toggle("hidden", hidden);
         }
 
         // View Navigation
         function switchView(viewName) {
-            const views = ["viewLibrary", "viewAddDoc", "viewReader", "viewQuiz", "viewSummary"];
+            const views = ["viewLibrary", "viewAddDoc", "viewReader", "viewQuiz", "viewSummary", "viewExam", "viewInterview", "viewFlashcards"];
             views.forEach(v => document.getElementById(v).classList.add("hidden"));
 
             const isStudyMode = (viewName === "quiz" || viewName === "summary");
-            document.getElementById("heroHeader").classList.toggle("hidden", isStudyMode);
-            document.getElementById("statsBar").classList.toggle("hidden", isStudyMode);
-            document.getElementById("mainTabBar").classList.toggle("hidden", isStudyMode);
+            setChromeHidden(isStudyMode);
 
             // Reset tab buttons
             const tabBtns = {
                 library: "tabBtnLibrary",
+                exam: "tabBtnExam",
+                interview: "tabBtnInterview",
+                flashcards: "tabBtnFlashcards",
                 add: "tabBtnAdd",
                 reader: "tabBtnReader"
             };
             Object.entries(tabBtns).forEach(([k, btnId]) => {
                 const el = document.getElementById(btnId);
+                if (!el) return;
                 if (k === viewName) {
                     el.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20 flex items-center gap-2 cursor-pointer transition";
                 } else {
@@ -708,11 +784,21 @@
                 document.getElementById("viewQuiz").classList.remove("hidden");
             } else if (viewName === "summary") {
                 document.getElementById("viewSummary").classList.remove("hidden");
+            } else if (viewName === "exam") {
+                document.getElementById("viewExam").classList.remove("hidden");
+            } else if (viewName === "interview") {
+                document.getElementById("viewInterview").classList.remove("hidden");
+            } else if (viewName === "flashcards") {
+                document.getElementById("viewFlashcards").classList.remove("hidden");
             }
+            window.StudyFeatures?.onSwitchView?.(viewName);
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         document.getElementById("tabBtnLibrary").addEventListener("click", () => switchView("library"));
+        document.getElementById("tabBtnExam").addEventListener("click", () => switchView("exam"));
+        document.getElementById("tabBtnInterview").addEventListener("click", () => switchView("interview"));
+        document.getElementById("tabBtnFlashcards").addEventListener("click", () => switchView("flashcards"));
         document.getElementById("tabBtnAdd").addEventListener("click", () => switchView("add"));
         document.getElementById("tabBtnReader").addEventListener("click", () => switchView("reader"));
         document.getElementById("navAddDocBtn").addEventListener("click", () => switchView("add"));
@@ -1510,16 +1596,16 @@ ${chunk}
             renderCurrentQuestion();
         };
 
-        document.getElementById("reviewAllWrongBtn").addEventListener("click", () => {
-            const allQs = getAllDecks().flatMap(d => d.questions || []);
-            const wrongQs = allQs.filter(q => progressState.wrongIds.includes(q.id));
-            if (wrongQs.length === 0) return;
-
+        function startCustomPoolQuiz(title, pool) {
+            if (!pool || pool.length === 0) {
+                showToast("Không có câu hỏi nào để ôn tập!", "info");
+                return;
+            }
             activeSession = {
                 deckId: "mixed-wrong-review",
-                deckTitle: `Tổng Ôn ${wrongQs.length} Câu Hay Sai`,
+                deckTitle: title,
                 sourceText: "",
-                questions: shuffleArray(wrongQs),
+                questions: pool,
                 currentIndex: 0,
                 rightCount: 0,
                 wrongCount: 0,
@@ -1530,6 +1616,13 @@ ${chunk}
             };
             switchView("quiz");
             renderCurrentQuestion();
+        }
+
+        document.getElementById("reviewAllWrongBtn").addEventListener("click", () => {
+            const allQs = getAllDecks().flatMap(d => d.questions || []);
+            const wrongQs = allQs.filter(q => progressState.wrongIds.includes(q.id));
+            if (wrongQs.length === 0) return;
+            startCustomPoolQuiz(`Tổng Ôn ${wrongQs.length} Câu Hay Sai`, shuffleArray(wrongQs));
         });
 
         document.getElementById("exitQuizBtn").addEventListener("click", () => {
@@ -1684,6 +1777,7 @@ ${chunk}
                 activeSession.wrongCount++;
                 if (!progressState.wrongIds.includes(q.id)) progressState.wrongIds.push(q.id);
             }
+            window.StudyFeatures?.onQuestionRecorded?.(q, isCorrect);
 
             activeSession.results.push({
                 question: q,
@@ -1825,7 +1919,8 @@ Hãy trả lời súc tích, thân thiện, rõ ràng bằng tiếng Việt (3�
                 progressState.deckStats[activeSession.deckId] = {
                     attempts: (prev.attempts || 0) + 1,
                     bestPct: Math.max(prev.bestPct || 0, pct),
-                    lastTestedAt: new Date().toLocaleDateString("vi-VN")
+                    lastTestedAt: new Date().toLocaleDateString("vi-VN"),
+                    lastTestedTs: Date.now()
                 };
                 saveProgress();
             }
@@ -1890,8 +1985,27 @@ Hãy trả lời súc tích, thân thiện, rõ ràng bằng tiếng Việt (3�
             switchView("summary");
         }
 
-        // Boot
+        // Boot & StudyFeatures Bridge
         loadLocalState();
+        const StudyHub = {
+            getBuiltInDecks: () => builtInDecks,
+            getCustomDecks: () => customDecks,
+            getAllDecks,
+            getProgressState: () => progressState,
+            saveProgress,
+            updateAllStats,
+            renderLibrary,
+            switchView,
+            setChromeHidden,
+            startQuizFromDeck: window.startQuizFromDeck,
+            startCustomPoolQuiz,
+            callGemini,
+            showToast,
+            escapeHtml,
+            shuffleArray
+        };
+        window.StudyHub = StudyHub;
+        window.initStudyFeatures?.(StudyHub);
         renderLibrary();
         syncFromCloud();
     </script>
